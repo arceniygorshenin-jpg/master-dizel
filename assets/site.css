@@ -415,3 +415,4 @@ body:not(.notes-on) .dn-only{display:none}
 .seg-light button{flex:1 1 auto}
 @media (max-width:599px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.certs figure:last-child{display:none}}
 .inj-anchor{position:absolute;left:0;top:170vh;width:1px;height:1px}
+.inj-spray{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}

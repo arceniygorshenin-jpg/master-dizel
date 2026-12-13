@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from './RoomEnvironment.js';
 import { FontLoader } from './FontLoader.js';
 import { TextGeometry } from './TextGeometry.js';
+import { buildInjectorMD } from './injector-model.js?v=2';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSmall = () => innerWidth < 900;
@@ -172,124 +173,106 @@ async function hero() {
 }
 
 /* ===================== ФОРСУНКА Common Rail ===================== */
-function lathe(pts, mat, seg = 64) {
-  const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
-  const mm = mat.clone(); mm.side = THREE.DoubleSide;
-  const m = new THREE.Mesh(g, mm); return m;
-}
-function buildInjector() {
-  const parts = {};
-  const P = (name, ...objs) => { const g = new THREE.Group(); objs.forEach(o => g.add(o)); g.name = name; parts[name] = g; return g; };
-  // 1. клапан с разъёмом
-  const capBody = lathe([[0, 3.62], [0.38, 3.62], [0.52, 3.56], [0.58, 3.44], [0.58, 2.62], [0.62, 2.58], [0.62, 2.42], [0, 2.42]], M.plastic);
-  const conn = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.5, 0.56, 2, 2, 2), M.plastic); conn.position.set(0.74, 3.12, 0);
-  const connLip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.58, 0.64), M.plastic); connLip.position.set(1.06, 3.12, 0);
-  const pin1 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 12), M.copper); pin1.rotation.z = Math.PI / 2; pin1.position.set(0.98, 3.12, 0.11);
-  const pin2 = pin1.clone(); pin2.position.z = -0.11;
-  const nutTop = lathe([[0.62, 2.42], [0.66, 2.42], [0.66, 2.2], [0.6, 2.16], [0.3, 2.16], [0.3, 2.42]], M.steelSatin);
-  const valve = P('valve', capBody, conn, connLip, pin1, pin2, nutTop);
-  // 2. корпус со штуцерами
-  const body = lathe([[0.3, 2.16], [0.52, 2.16], [0.52, 1.96], [0.47, 1.9], [0.47, 1.2], [0.5, 1.16], [0.5, 0.98], [0.45, 0.94], [0.45, -0.7], [0.42, -0.74], [0.3, -0.74]], M.steel);
-  const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.36, 6), M.steelSatin); hex.position.y = 1.62;
-  const inlet = new THREE.Group();
-  const inTube = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 1.05, 32), M.steel); inTube.position.y = 0.52;
-  const inNut = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.3, 6), M.steelSatin); inNut.position.y = 0.92;
-  const inThread = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.34, 32), M.steelDark); inThread.position.y = 1.2;
-  inlet.add(inTube, inNut, inThread); inlet.position.set(0.34, 1.3, 0); inlet.rotation.z = -0.92;
-  const ret = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 20), M.steelSatin); ret.rotation.z = Math.PI / 2; ret.rotation.y = 0.9; ret.position.set(-0.32, 2.02, 0.32);
-  const seal = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.045, 12, 64), M.seal); seal.rotation.x = Math.PI / 2; seal.position.y = 0.4;
-  const bodyG = P('body', body, hex, inlet, ret, seal);
-  // 3. мультипликатор (шток управляющего поршня)
-  const rod = lathe([[0, 2.5], [0.2, 2.5], [0.2, 2.06], [0.12, 2.0], [0.12, -0.2], [0.09, -0.26], [0, -0.26]], M.steel, 40);
-  const multi = P('multi', rod);
-  // 4. пружина + игла
-  const helix = new THREE.Curve(); helix.getPoint = function (t, v = new THREE.Vector3()) { const a = t * Math.PI * 2 * 7; return v.set(Math.cos(a) * 0.17, -0.3 - t * 0.85, Math.sin(a) * 0.17); };
-  const spring = new THREE.Mesh(new THREE.TubeGeometry(helix, 280, 0.034, 8, false), M.steelDark);
-  const needle = lathe([[0, -0.2], [0.07, -0.2], [0.07, -2.2], [0.05, -2.36], [0, -2.48]], M.steel, 32);
-  const needleG = P('needle', spring, needle);
-  // 5. гайка распылителя
-  const nut = lathe([[0.36, -0.74], [0.52, -0.74], [0.52, -1.2], [0.48, -1.3], [0.4, -1.86], [0.3, -1.9], [0.3, -1.84]], M.steelSatin);
-  const nutG = P('nut', nut);
-  // 6. распылитель + медная шайба
-  const nozzle = lathe([[0, -0.98], [0.33, -0.98], [0.33, -1.42], [0.26, -1.48], [0.2, -1.5], [0.2, -2.38], [0.15, -2.5], [0.08, -2.58], [0, -2.6]], M.steel, 48);
-  const washer = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.05, 10, 48), M.copper); washer.rotation.x = Math.PI / 2; washer.position.y = -1.96;
-  const nozzleG = P('nozzle', nozzle, washer);
-  return { parts, list: [valve, bodyG, multi, needleG, nutG, nozzleG] };
-}
-
 function injector() {
   const section = document.querySelector('.inj'), sticky = section.querySelector('.inj-sticky');
   const canvas = section.querySelector('.inj-canvas'), labelsEl = section.querySelector('.inj-labels');
   const steps = [...section.querySelectorAll('.inj-steps li')];
   const renderer = makeRenderer(canvas, false); renderer.setClearColor(0x131517, 1);
-  const scene = new THREE.Scene(); envFor(renderer, scene, 1.15);
-  scene.fog = new THREE.Fog(0x131517, 24, 48);
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  const { parts, list } = buildInjector();
-  const model = new THREE.Group(); list.forEach(p => model.add(p)); scene.add(model);
-  model.position.y = -0.5;
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 6); scene.add(key);
-  const amberL = new THREE.PointLight(0xf0a81c, 14, 9, 2); amberL.position.set(-2.6, -1.4, 2.2); scene.add(amberL);
-  const back = new THREE.DirectionalLight(0x9fb4c8, 1.4); back.position.set(-4, 3, -5); scene.add(back);
-  // разлёт: направление и цена из прайса
+  renderer.toneMapping = THREE.NoToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 100);
+  const { model, pieces, tip } = buildInjectorMD();
+  const pivot = new THREE.Group(); pivot.rotation.order = 'ZXY'; pivot.add(model); scene.add(pivot);
+  // слой распыла поверх 3D: на стенде форсунка «льёт»
+  const spray = document.createElement('canvas'); spray.className = 'inj-spray'; spray.setAttribute('aria-hidden', 'true');
+  canvas.after(spray); const sc = spray.getContext('2d');
+  const drops = Array.from({ length: 420 }, () => [Math.random(), Math.random() + Math.random() + Math.random() - 1.5, 0.2 + Math.random() * 0.7, Math.floor(Math.random() * 4)]);
+  // подписи: деталь, цена из прайса, точка на детали (в координатах модели)
   const X = {
-    valve: { to: [0, 1.75, 0], name: 'Электромагнитный клапан', price: 'Ремонт Delphi с новым клапаном — от 6 500 ₽', anchor: [0.58, 3.1, 0], side: 'r' },
-    body: { to: [0, 0, 0], name: 'Корпус и штуцер подачи', price: 'Проверка на стенде — от 1 000 ₽', anchor: [0.47, 0.6, 0], side: 'r' },
-    multi: { to: [-1.55, 0.35, 0.2], name: 'Мультипликатор', price: 'Ремонт с мультипликатором — от 7 000 ₽', anchor: [-0.12, 1.2, 0], side: 'l' },
-    needle: { to: [1.5, -0.55, 0.2], name: 'Игла и пружина', price: 'Входят в ремкомплект', anchor: [0.17, -0.7, 0], side: 'r' },
-    nut: { to: [0, -1.15, 0], name: 'Гайка распылителя', price: 'Затяжка по моменту', anchor: [0.52, -1.0, 0], side: 'r' },
-    nozzle: { to: [0, -2.35, 0], name: 'Распылитель', price: 'Ремонт: распылитель + ремкомплект — от 5 000 ₽', anchor: [-0.2, -2.0, 0], side: 'l' },
+    valve: { name: 'Электромагнитный клапан', price: 'Ремонт Delphi с новым клапаном — от 6 500 ₽', anchor: [0.62, 3.25, 0], side: 'r' },
+    multi: { name: 'Мультипликатор', price: 'Ремонт с мультипликатором — от 7 000 ₽', anchor: [0.8, 2.4, 0], side: 'r', mside: 'l', manchor: [-0.8, 2.4, 0] },
+    body: { name: 'Корпус и штуцер подачи', price: 'Проверка на стенде — от 1 000 ₽', anchor: [0.58, 0.45, 0], side: 'r' },
+    needle: { name: 'Игла и пружина', price: 'Входят в ремкомплект', anchor: [-0.27, -1.1, 0], side: 'l' },
+    nozzle: { name: 'Распылитель', price: 'Ремонт: распылитель + ремкомплект — от 5 000 ₽', anchor: [0.3, -3.25, 0], side: 'r' },
   };
   const lbls = {};
   for (const [k, v] of Object.entries(X)) {
-    if (k === 'nut') continue;
     const el = document.createElement('div'); el.className = 'lbl' + (v.side === 'l' ? ' left' : '');
     const pr = v.price.replace(/(\d) (\d)/g, '$1\u00a0$2').replace(/от (\d)/, 'от\u00a0$1').replace(/ ₽/, '\u00a0₽');
     el.innerHTML = `<i></i><div><strong>${v.name}</strong><em>${pr}</em></div>`; labelsEl.appendChild(el); lbls[k] = el;
   }
-  let camZ = 13.5, baseY = -0.4;
+  let camZ = 17, fracX = 0, W = 1, H = 1, dpr = 1;
+  const visW = z => 2 * z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
   function layout() {
-    const w = sticky.clientWidth, h = sticky.clientHeight; renderer.setSize(w, h, false);
-    camera.aspect = w / h; const small = isSmall();
-    camZ = small ? 15.5 : 13.5; camera.position.set(0, 0.2, camZ); camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
-    model.position.x = small ? 0 : 1.6; baseY = small ? 0.35 : -0.4; model.position.y = baseY;
-    model.scale.setScalar(small ? 0.9 : 1);
+    W = sticky.clientWidth; H = sticky.clientHeight; renderer.setSize(W, H, false);
+    dpr = Math.min(devicePixelRatio, 1.5); spray.width = Math.round(W * dpr); spray.height = Math.round(H * dpr);
+    camera.aspect = W / H; const small = isSmall();
+    camZ = small ? 19 : 17; camera.position.set(0, 0, camZ); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+    fracX = small ? 0 : 0.17;
   }
   layout(); addEventListener('resize', layout);
   const ease = t => t < 0 ? 0 : t > 1 ? 1 : (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const band = (p, a, b) => (p - a) / (b - a);
-  let pS = 0, last = performance.now(), px = 0, tpx = 0;
+  let pS = 0, last = performance.now(), px = 0, tpx = 0, sec = 0;
   section.addEventListener('pointermove', e => { tpx = e.clientX / innerWidth * 2 - 1; });
-  const v3 = new THREE.Vector3();
+  const v3 = new THREE.Vector3(), v4 = new THREE.Vector3();
+  function drawSpray(amount, after) {
+    sc.setTransform(dpr, 0, 0, dpr, 0, 0); sc.clearRect(0, 0, W, H);
+    if (amount < 0.01) return;
+    v3.copy(tip); model.localToWorld(v3); v3.project(camera);
+    v4.set(0, -4.6, 0); model.localToWorld(v4); v4.project(camera);
+    const x0 = (v3.x + 1) / 2 * W, y0 = (1 - v3.y) / 2 * H, x1 = (v4.x + 1) / 2 * W, y1 = (1 - v4.y) / 2 * H;
+    const dir = Math.atan2(y1 - y0, x1 - x0), size = Math.min(W, H) * (isSmall() ? 0.2 : 0.17);
+    // до ремонта факел рваный и кривой, после — ровный конус
+    const angles = after ? [-0.34, -0.12, 0.12, 0.34] : [-0.42, -0.2, 0.05, 0.5];
+    const power = after ? [1, 1, 1, 1] : [1, 0.35, 0.9, 0.55];
+    sc.save(); sc.translate(x0, y0); sc.rotate(dir); sc.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) {
+      sc.save(); sc.rotate(angles[i]);
+      const L = size * power[i], grad = sc.createLinearGradient(0, 0, L, 0);
+      grad.addColorStop(0, 'rgba(255,236,196,.85)'); grad.addColorStop(.22, 'rgba(246,170,60,.42)'); grad.addColorStop(.65, 'rgba(240,140,28,.07)'); grad.addColorStop(1, 'rgba(240,150,30,0)');
+      sc.fillStyle = grad;
+      for (const n of [.03, .08, .17]) { sc.globalAlpha = amount * (n > .04 ? .45 : .7); sc.beginPath(); sc.moveTo(-2, 0); sc.lineTo(L, L * n); sc.lineTo(L, -L * n); sc.fill(); }
+      sc.restore();
+    }
+    for (const [n, e, r, i] of drops) {
+      const u = (n + sec * .82) % 1, a = angles[i] + e * (after ? .05 + .12 * u : .1 + .3 * u), L = size * power[i];
+      sc.globalAlpha = amount * Math.pow(1 - u, 1.2) * .9; sc.fillStyle = i % 2 ? '#f6a83a' : '#ffe0a8';
+      const d = after ? 1 : 1.6;
+      sc.fillRect(Math.cos(a) * u * L, Math.sin(a) * u * L, r * 1.7 * d, r * 1.3 * d);
+    }
+    sc.restore();
+  }
   loop(section, t => {
-    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    const dt = Math.min(0.05, (t - last) / 1000); last = t; if (!reduce) sec += dt;
     const r = section.getBoundingClientRect(), span = r.height - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / span)); pS = damp(pS, p, 6, dt);
     // 0–.16 стенд до · .16–.42 разборка · .42–.64 детали · .64–.84 сборка · .84–1 стенд после
     const ex = ease(band(pS, 0.16, 0.4)) * (1 - ease(band(pS, 0.64, 0.84)));
-    for (const [k, v] of Object.entries(X)) parts[k].position.set(v.to[0] * ex, v.to[1] * ex, v.to[2] * ex);
-    parts.multi.rotation.z = 0.12 * ex; parts.needle.rotation.z = -0.1 * ex;
+    const small = isSmall(), K = small ? 1.0 : 0.88;
+    for (const k in pieces) pieces[k].g.position.set(0, pieces[k].d * ex * K, 0);
     px = damp(px, tpx, 2.5, dt);
-    const spin = (reduce ? 0 : t * 0.00018) + pS * Math.PI * 1.4;
-    model.rotation.y = spin * (1 - ex) + ex * -0.3 + px * 0.2;
-    camera.position.z = camZ + (isSmall() ? 6 : 7.5) * ex;
-    model.rotation.x = 0.08;
-    model.position.y = baseY - 0.55 * ex;
-    const pass = ease(band(pS, 0.84, 0.95));
-    amberL.intensity = 8 + 18 * pass; amberL.color.setHex(pass > 0.5 ? 0x7fd18b : 0xf0a81c);
+    const spin = (reduce ? 0 : sec * 0.25) + pS * Math.PI * 1.2;
+    // собранная — по диагонали, как на стенде; разобранная — почти вертикально, чтобы подписи не налезали
+    pivot.rotation.set(-0.36 * (1 - ex) + 0.05, spin * (1 - ex) - 0.39 * ex + px * 0.18, (small ? -0.5 : -0.77) * (1 - ex) - 0.08 * ex);
+    const cz = camZ + (small ? 9 : 13) * ex; camera.position.z = cz;
+    pivot.position.set(visW(cz) * (fracX - (small ? 0 : 0.07) * ex), (small ? -0.75 * (1 - ex) - 0.1 * ex : -0.4 * ex) + (reduce ? 0 : 0.03 * Math.sin(sec * 0.8)), 0);
+    pivot.scale.setScalar(small ? 0.72 + 0.2 * ex : 1.04);
+    renderer.render(scene, camera);
+    const before = 1 - ease(band(pS, 0.1, 0.17)), after = ease(band(pS, 0.86, 0.93));
+    drawSpray(Math.max(before, after) * (1 - ex), after > before);
     const stage = pS < 0.16 ? 0 : pS < 0.42 ? 1 : pS < 0.64 ? 2 : pS < 0.84 ? 3 : 4;
     steps.forEach((li, i) => li.classList.toggle('on', i === stage));
-    renderer.render(scene, camera);
     // подписи
-    const showL = ex > 0.82; const w = sticky.clientWidth, h = sticky.clientHeight, small = isSmall();
+    const showL = ex > 0.82;
     sticky.classList.toggle('apart', ex > 0.25);
     for (const [k, el] of Object.entries(lbls)) {
-      const a = X[k].anchor; v3.set(a[0], a[1], a[2]); parts[k].localToWorld(v3); v3.project(camera);
-      const x = (v3.x + 1) / 2 * w, y = (1 - v3.y) / 2 * h; const left = X[k].side === 'l';
+      const a = (small && X[k].manchor) || X[k].anchor; v3.set(a[0], a[1], a[2]); pieces[k].g.localToWorld(v3); v3.project(camera);
+      const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H; const left = ((small && X[k].mside) || X[k].side) === 'l';
+      el.classList.toggle('left', left);
       el.style.setProperty('--len', (small ? 14 : 56) + 'px');
       const ew = el.offsetWidth; let lx = left ? x - ew : x;
-      lx = Math.max(8, Math.min(w - ew - 8, lx));
+      lx = Math.max(8, Math.min(W - ew - 8, lx));
       el.style.transform = `translate(${lx}px, ${y - 20}px)`;
       el.classList.toggle('show', showL && v3.z < 1);
     }
