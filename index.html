@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мастер Дизель — ремонт форсунок и ТНВД в Уфе (концепт сайта)</title>
+<meta name="description" content="Концепт нового сайта дизель-центра «Мастер Дизель», Уфа: форсунки Common Rail, ТНВД, насос-форсунки. Расчёт цены, запись, статус ремонта.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e7eaec">
+<link rel="preload" href="assets/fonts/Roboto-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GolosText-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{"imports":{"three":"./assets/js/three.module.min.js"}}</script>
+</head>
+<body class="notes-on">
+
+<div class="concept-bar" role="note">
+  <span><b>Концепт нового сайта «Мастер Дизель».</b> Данные компании настоящие, заказы и расчёты помечены «демо».</span>
+  <button class="notes-toggle" type="button" aria-pressed="true"><span class="nt-dot"></span>Пояснения для директора</button>
+</div>
+
+<header class="top">
+  <a class="wordmark" href="#top" aria-label="Мастер Дизель, на главную">
+    <span class="wm-red">Мастер</span> <span class="wm-ink">Дизель</span>
+    <small>ремонт топливных систем</small>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#remont">Ремонт</a>
+    <a href="#diagnost">ИИ-диагност</a>
+    <a href="#ceny">Цены</a>
+    <a href="#status">Статус ремонта</a>
+    <a href="#gruz">Грузовикам</a>
+    <a href="#kontakty">Контакты</a>
+  </nav>
+  <a class="top-phone" href="tel:+79177599291">+7 917 759-92-91</a>
+  <a class="btn btn-red btn-sm" href="#zapis">Записаться</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true"><span class="wm-red">Мастер</span><br><span class="wm-ink">Дизель</span></div>
+  <div class="hero-copy">
+    <h1 id="h-hero">Форсунки и ТНВД.<br>Проверяем на стенде, показываем цифры.</h1>
+    <p class="lead">Дизель-центр в Уфе с 2005 года, авторизованный центр Delphi. Common Rail, насос-форсунки, ТНВД, PLD-секции, турбины — для легковых, коммерческих, грузовых и спецтехники.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="#ceny">Рассчитать ремонт</a>
+      <a class="btn btn-ghost" href="#diagnost">Описать поломку</a>
+    </div>
+  </div>
+  <p class="hero-proof"><a href="https://yandex.ru/maps/org/master_dizel/1051621830/" target="_blank" rel="noopener"><b>4,9</b> на Яндекс Картах, 742 оценки</a><a href="https://2gis.ru/ufa/firm/2393065583326656" target="_blank" rel="noopener"><b>4,8</b> в 2ГИС, 417 оценок</a></p>
+  <p class="hero-hint" aria-hidden="true"><span class="hint-ico"></span>Покрутите шестерню</p>
+  <aside class="dn" data-n="1"><b>Первый экран</b><p><i>Сейчас:</i> на телефоне сайт 3–6 секунд показывает заставку с точками. На главной написано 100 000 клиентов, на странице гарантии 20 000. Во второй ссылке в карточке Яндекса открывается казино.</p><p><i>Станет:</i> страница открывается сразу, у компании один адрес сайта и одни цифры. Логотип с формы мастеров сделан в 3D: шестерни сцеплены и вращаются, если их потянуть.</p></aside>
+</section>
+
+<!-- INJECTOR -->
+<section class="inj" id="remont" aria-labelledby="h-inj">
+  <span id="razborka" class="inj-anchor" aria-hidden="true"></span>
+  <div class="inj-sticky">
+    <canvas class="inj-canvas" aria-hidden="true"></canvas>
+    <div class="inj-labels" aria-hidden="true"></div>
+    <div class="inj-head">
+      <h2 id="h-inj">Разбираем до детали. Меняем только то, что не прошло стенд.</h2>
+    </div>
+    <ol class="inj-steps">
+      <li data-s="0"><b>01</b> Стенд до ремонта<span>Тест-план: подача, обратка, распыл. Цифры по каждой форсунке.</span></li>
+      <li data-s="1"><b>02</b> Разборка и дефектовка<span>Смотрим клапан, мультипликатор, иглу и распылитель.</span></li>
+      <li data-s="2"><b>03</b> Замена изношенного<span>Детали Bosch, Delphi, Denso, Siemens. Цена каждой работы ниже.</span></li>
+      <li data-s="3"><b>04</b> Сборка и кодирование<span>Присваиваем коррекционный код, если форсунка его требует.</span></li>
+      <li data-s="4"><b>05</b> Стенд после ремонта<span>Второй тест-план. Оба протокола остаются у вас.</span></li>
+    </ol>
+    <p class="inj-note">Цены из прайса «Мастер Дизель», «от» за 1 форсунку. Цены не являются офертой, итог называет мастер после стенда.</p>
+  </div>
+  <aside class="dn dn-dark" data-n="2"><b>Разборка форсунки</b><p><i>Сейчас:</i> прайс одной таблицей на 80 строк, есть дубли и склеенные строки.</p><p><i>Станет:</i> клиент прокручивает страницу и видит, из чего состоит форсунка, что именно меняют и сколько стоит каждая работа. Вопросов по телефону вида «а почему так дорого» становится меньше.</p></aside>
+</section>
+
+<!-- AI DIAGNOST -->
+<section class="sec diag" id="diagnost" aria-labelledby="h-diag">
+  <div class="sec-head">
+    <h2 id="h-diag">ИИ-диагност: опишите, что с машиной, и узнайте, что проверить и сколько это стоит</h2>
+  </div>
+  <div class="diag-grid">
+    <form class="diag-form" onsubmit="return false">
+      <fieldset>
+        <legend>Техника</legend>
+        <div class="seg" role="radiogroup" data-name="veh">
+          <button type="button" role="radio" aria-checked="true" data-v="car">Легковой</button>
+          <button type="button" role="radio" aria-checked="false" data-v="van">Коммерческий</button>
+          <button type="button" role="radio" aria-checked="false" data-v="truck">Грузовик</button>
+          <button type="button" role="radio" aria-checked="false" data-v="spec">Спецтехника</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Что происходит <small>можно несколько</small></legend>
+        <div class="chips" data-name="sym">
+          <button type="button" aria-pressed="false" data-v="white">Белый дым</button>
+          <button type="button" aria-pressed="false" data-v="black">Чёрный дым</button>
+          <button type="button" aria-pressed="false" data-v="rough">Троит, работает неровно</button>
+          <button type="button" aria-pressed="false" data-v="start">Не заводится или заводится долго</button>
+          <button type="button" aria-pressed="false" data-v="power">Пропала тяга</button>
+          <button type="button" aria-pressed="false" data-v="fuel">Вырос расход</button>
+          <button type="button" aria-pressed="false" data-v="knock">Стучит, работает жёстко</button>
+          <button type="button" aria-pressed="false" data-v="error">Ошибка по давлению топлива</button>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Или своими словами</span>
+        <textarea rows="3" placeholder="Например: утром долго крутит стартер, на холодную дымит белым"></textarea>
+      </label>
+      <button class="btn btn-ink" type="submit" data-act="diag">Разобрать</button>
+    </form>
+    <div class="diag-out" aria-live="polite">
+      <div class="diag-empty">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6"/><path d="M60 22v12M60 86v12M22 60h12M86 60h12" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="5" fill="currentColor"/></svg>
+        <p>Выберите, что происходит с машиной. Ответ появится здесь.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="dn" data-n="3"><b>ИИ-диагност</b><p><i>Сейчас:</i> клиент звонит, мастер по 5–10 минут объясняет по телефону, что могло сломаться. Ночью и в выходные заявки теряются.</p><p><i>Станет:</i> ИИ отвечает круглосуточно по вашим услугам и прайсу и записывает на диагностику. Мастер получает заявку, в которой уже есть симптомы. В демо ответы собраны по шаблону. В рабочей версии модель учится на ваших заказ-нарядах, а сложные случаи передаёт мастеру.</p></aside>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec calc" id="ceny" aria-labelledby="h-calc">
+  <div class="sec-head">
+    <h2 id="h-calc">Цены: посчитайте ремонт за минуту</h2>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-steps">
+      <div class="cstep">
+        <p class="cstep-n">1 · Техника</p>
+        <div class="seg" role="radiogroup" data-name="cveh">
+          <button type="button" role="radio" aria-checked="false" data-v="car">Легковой</button>
+          <button type="button" role="radio" aria-checked="false" data-v="van">Коммерческий</button>
+          <button type="button" role="radio" aria-checked="true" data-v="truck">Грузовик</button>
+        </div>
+      </div>
+      <div class="cstep">
+        <p class="cstep-n">2 · Что ремонтируем</p>
+        <div class="chips chips-one" data-name="csys"></div>
+      </div>
+      <div class="cstep">
+        <p class="cstep-n">3 · Работа</p>
+        <div class="works" data-name="cwork"></div>
+      </div>
+      <div class="cstep cstep-qty">
+        <p class="cstep-n">4 · Количество <output class="qty-out">4</output></p>
+        <input class="qty" type="range" min="1" max="8" value="4" aria-label="Количество">
+        <label class="check"><input type="checkbox" class="mount" checked> Снять и установить у нас</label>
+      </div>
+    </div>
+    <div class="calc-result">
+      <p class="cr-label">Ориентир по прайсу</p>
+      <p class="cr-sum"><span class="cr-from">от</span> <output class="cr-num">0</output> <span class="cr-rub">₽</span></p>
+      <ul class="cr-lines"></ul>
+      <p class="cr-fine">Цены на сайте не являются публичной офертой. Курс влияет на стоимость запчастей, итоговую цену называет мастер-консультант после стенда.</p>
+      <a class="btn btn-red btn-wide" href="#zapis" data-act="calc-book">Записаться с этим расчётом</a>
+    </div>
+  </div>
+  <details class="price-all">
+    <summary>Весь прайс <span>— поиск по услугам</span></summary>
+    <label class="field field-search"><span class="sr">Поиск по прайсу</span><input type="search" placeholder="Например: Scania, PLD, распылитель"></label>
+    <div class="price-table" role="table" aria-label="Прайс"></div>
+  </details>
+  <aside class="dn" data-n="4"><b>Калькулятор и прайс</b><p><i>Сейчас:</i> цена есть только в таблице с пометкой «уточняйте у мастеров», поэтому почти каждый клиент звонит спросить.</p><p><i>Станет:</i> клиент сам считает примерную цену и записывается, а расчёт приходит вместе с заявкой. Цены вы меняете в одной таблице, сайт обновляется сам.</p></aside>
+</section>
+
+<!-- STATUS -->
+<section class="sec status" id="status" aria-labelledby="h-st">
+  <div class="sec-head">
+    <h2 id="h-st">Статус ремонта: где машина, что нашли и сколько стоит, по ссылке без звонков</h2>
+  </div>
+  <div class="st-grid">
+    <div class="st-phone" aria-label="Пример страницы заказа">
+      <div class="st-bar"><span>Заказ МД-2412</span><span class="demo">демо</span></div>
+      <p class="st-car">Mercedes Sprinter 2.2 CDI · форсунки Delphi</p>
+      <ol class="st-track">
+        <li class="done">Приёмка</li><li class="done">Стенд до</li><li class="done">Дефектовка</li><li class="now">Согласование</li><li>Ремонт</li><li>Стенд после</li><li>Выдача</li>
+      </ol>
+      <div class="tp">
+        <div class="tp-head">
+          <p>Тест-план стенда · подача, мм³</p>
+          <div class="seg seg-sm" role="radiogroup" data-name="tp">
+            <button type="button" role="radio" aria-checked="true" data-v="before">До</button>
+            <button type="button" role="radio" aria-checked="false" data-v="after">После</button>
+          </div>
+        </div>
+        <div class="tp-chart" aria-label="Подача по форсункам"></div>
+        <p class="tp-legend"><span class="band"></span>норма 38–44 мм³ (пример) · шкала от 30</p>
+      </div>
+      <div class="st-smeta">
+        <p class="st-sub">Смета на согласование</p>
+        <ul>
+          <li><span>Проверка на стенде, 4 шт</span><b>4 000 ₽</b></li>
+          <li><span>Ремонт форсунки Delphi с новым клапаном, 2 шт</span><b>13 000 ₽</b></li>
+        </ul>
+        <p class="st-total"><span>Итого</span><b>17 000 ₽</b></p>
+        <button class="btn btn-red btn-wide" type="button" data-act="approve">Согласовать смету</button>
+      </div>
+      <div class="st-warranty" hidden>
+        <p class="st-sub">Гарантийный талон</p>
+        <p>Работа: 6 месяцев · запчасти по гарантии завода до 1 года. Условия: промывка рампы, баков, рекомендованные фильтры.</p>
+      </div>
+    </div>
+    <div class="st-side">
+      <div class="msg">
+        <p class="msg-from">Мастер Дизель · Telegram <span class="demo">демо</span></p>
+        <div class="bubble">Стенд показал: форсунки 2 и 3 льют больше нормы. Смета 17 000 ₽, протокол и фото по ссылке.</div>
+        <div class="bubble bubble-me" hidden>Согласовано ✓</div>
+        <div class="bubble bubble-2" hidden>Приняли. Ремонт начат, ориентир готовности — завтра к 16:00.</div>
+      </div>
+      <ul class="st-points">
+        <li><b>Оба протокола стенда в заказе.</b> До и после ремонта, с цифрами по каждой форсунке. Спорить, «стало хуже или лучше», не приходится.</li>
+        <li><b>Смета согласуется одной кнопкой.</b> Время и сумма фиксируются, клиенту не нужно приезжать.</li>
+        <li><b>Гарантийный талон по той же ссылке.</b> С условиями гарантии и датой.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="dn" data-n="5"><b>Статус ремонта</b><p><i>Сейчас:</i> фото и видео отправляют в WhatsApp вручную, а клиенты звонят узнать, как дела. В отзывах на 2ГИС спорят, что было до ремонта и что после.</p><p><i>Станет:</i> у каждого заказа своя ссылка. В ней этап, оба тест-плана, фото, смета с кнопкой согласия и гарантийный талон. Мастер переводит заказ на следующий этап одной кнопкой, и клиенту сразу приходит сообщение в Telegram или WhatsApp.</p></aside>
+</section>
+
+<!-- STANDS / HISTORY -->
+<section class="sec hist" aria-labelledby="h-hist">
+  <div class="sec-head">
+    <h2 id="h-hist">Начинали с одного стенда КИ-1571 и одного мастера</h2>
+  </div>
+  <div class="hist-rail" tabindex="0" aria-label="Стенды по годам, листаются вбок">
+    <figure class="hr-photo hr-wide"><img src="assets/img/team.webp" alt="Коллектив «Мастер Дизель» у вывески в клиентской зоне" loading="lazy" width="1600" height="1067"><figcaption>Коллектив «Мастер Дизель»</figcaption></figure>
+    <div class="hr-year"><b>2005</b><p>Первый стенд КИ-1571 и один мастер</p></div>
+    <div class="hr-year"><b>2008</b><p>Ещё 2 стенда КИ-1571, ремонт рядных импортных ТНВД</p></div>
+    <figure class="hr-photo"><img src="assets/img/stand-3.webp" alt="Мастер у стенда с мерными колбами" loading="lazy" width="1500" height="1125"><figcaption>Стенд с мерными колбами</figcaption></figure>
+    <div class="hr-year"><b>2010</b><p>Com-Box и NOVA DITEX (Италия), ремонт насос-форсунок</p></div>
+    <div class="hr-year"><b>2012</b><p>CMAX-3000, освоили Common Rail</p></div>
+    <figure class="hr-photo"><img src="assets/img/stand-1.webp" alt="Мастер у стенда Bosch" loading="lazy" width="1500" height="1000"><figcaption>Проверка на стенде Bosch</figcaption></figure>
+    <div class="hr-year"><b>2015</b><p>Hartridge (Англия), Common Rail третьего поколения</p></div>
+    <div class="hr-year"><b>2017</b><p>BOSCH EPS-205 (Германия)</p></div>
+    <figure class="hr-photo"><img src="assets/img/stand-2.webp" alt="Мастер у компьютеризированного стенда" loading="lazy" width="1500" height="1000"><figcaption>Компьютерный тест-план</figcaption></figure>
+    <div class="hr-year"><b>2018</b><p>Hartridge AVM2-PC, система SMART</p></div>
+    <div class="hr-year"><b>2019</b><p>8-канальный осциллограф для диагностики управления</p></div>
+    <figure class="hr-photo"><img src="assets/img/stand-4.webp" alt="Стенд для механических ТНВД" loading="lazy" width="1280" height="854"><figcaption>Стенд для ТНВД</figcaption></figure>
+  </div>
+  <div class="certs">
+    <figure><img src="assets/img/cert-delphi.webp" alt="Сертификат авторизованного сервисного центра Delphi" loading="lazy" width="1200" height="865"><figcaption>Авторизованный сервисный центр Delphi</figcaption></figure>
+    <figure><img src="assets/img/diplom-2016.webp" alt="Диплом конкурса «Лучший автосервис столицы — 2016»" loading="lazy" width="1200" height="865"><figcaption>«Лучший автосервис столицы — 2016»</figcaption></figure>
+    <figure><img src="assets/img/diplom-2015.webp" alt="Благодарственное письмо администрации Уфы за конкурс 2015 года" loading="lazy" width="1200" height="865"><figcaption>Организаторы городского конкурса автосервисов</figcaption></figure>
+  </div>
+</section>
+
+<!-- TRUCKS -->
+<section class="sec gruz" id="gruz" aria-labelledby="h-gruz">
+  <div class="gruz-grid">
+    <div>
+      <h2 id="h-gruz">Грузовикам: база между М5 и М7, в город заезжать не нужно</h2>
+      <ul class="gruz-list">
+        <li><b>База для грузовых в Вавилово</b> ул. Трактовая, 4 к3</li>
+        <li><b>Охраняемая стоянка</b> одновременно ремонтируем до 20 грузовиков</li>
+        <li><b>Гостиница для водителей</b> у партнёров, со скидкой</li>
+        <li><b>Оплата с НДС и без</b> для автопарков есть отсрочка</li>
+        <li><b>Выезд и техпомощь</b> по Уфе и Башкортостану, заберём детали и привезём обратно</li>
+      </ul>
+      <a class="btn btn-amber" href="tel:+79196099521">База: +7 919 609-95-21</a>
+    </div>
+    <figure class="gruz-map" aria-label="Схема расположения, не в масштабе">
+      <svg viewBox="0 0 480 400" role="img" aria-labelledby="map-t">
+        <title id="map-t">Схема: две площадки «Мастер Дизель» рядом с трассами М5 и М7</title>
+        <defs><pattern id="tick" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12h12" stroke="#2a2e32" stroke-width="1"/></pattern></defs>
+        <rect width="480" height="400" fill="#16181a"/>
+        <path d="M-10 300 C 120 280, 200 250, 300 190 S 450 110, 500 90" stroke="#3a3f44" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M-10 300 C 120 280, 200 250, 300 190 S 450 110, 500 90" stroke="#f0a81c" stroke-width="2" stroke-dasharray="14 10" fill="none"/>
+        <path d="M150 -10 C 170 100, 200 170, 300 190 S 420 300, 470 410" stroke="#3a3f44" stroke-width="22" fill="none"/>
+        <path d="M150 -10 C 170 100, 200 170, 300 190 S 420 300, 470 410" stroke="#f0a81c" stroke-width="2" stroke-dasharray="14 10" fill="none"/>
+        <g font-family="Roboto, sans-serif" font-weight="900" font-size="20" fill="#f0a81c"><text x="24" y="276">М5</text><text x="168" y="34">М7</text></g>
+        <g><circle cx="330" cy="150" r="9" fill="#e43315"/><circle cx="330" cy="150" r="18" fill="none" stroke="#e43315" stroke-width="2" opacity=".5"/>
+          <text x="352" y="118" fill="#fff" font-family="Golos Text, sans-serif" font-size="14" font-weight="600">Ахметова 270/3</text><text x="352" y="136" fill="#9aa1a7" font-family="Golos Text, sans-serif" font-size="12">головной офис</text></g>
+        <g><circle cx="232" cy="236" r="9" fill="#f0a81c"/>
+          <text x="212" y="270" text-anchor="end" fill="#fff" font-family="Golos Text, sans-serif" font-size="14" font-weight="600">Вавилово</text><text x="212" y="288" text-anchor="end" fill="#9aa1a7" font-family="Golos Text, sans-serif" font-size="12">база для грузовых</text></g>
+        <text x="452" y="384" text-anchor="end" fill="#6b7277" font-family="Golos Text, sans-serif" font-size="12">схема, не в масштабе</text>
+      </svg>
+    </figure>
+  </div>
+  <figure class="gruz-photo"><img src="assets/img/stand-5.webp" alt="Мастер работает на стенде для насос-форсунок" loading="lazy" width="1500" height="1125"></figure>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec rev" aria-labelledby="h-rev">
+  <div class="rev-head">
+    <h2 id="h-rev">Что пишут клиенты</h2>
+    <div class="rev-scores">
+      <a href="https://yandex.ru/maps/org/master_dizel/1051621830/" target="_blank" rel="noopener"><b>4,9</b><span>Яндекс Карты<br>742 оценки</span></a>
+      <a href="https://2gis.ru/ufa/firm/2393065583326656" target="_blank" rel="noopener"><b>4,8</b><span>2ГИС<br>417 оценок</span></a>
+    </div>
+  </div>
+  <div class="rev-list">
+    <blockquote><p>«9 дней искали причину в другом сервисе… Каково было моё удивление, когда они позвонили через 2 часа и сказали забирать машину».</p><footer>Эльвир Исрафилов · 2ГИС · 12 октября 2026</footer></blockquote>
+    <blockquote><p>«Форсунки обслуживают в день обращения: утром привёз — в обед забрал, запчасти в наличии».</p><footer>Мансур Мирасов · 2ГИС · 18 февраля 2026</footer></blockquote>
+    <blockquote><p>«Хочу отметить менеджера Азата: перезванивает в обещанное время, плюс видеоотчёты дефектов».</p><footer>Рустем Фаизов · 2ГИС · 23 ноября 2026</footer></blockquote>
+    <blockquote><p>«Полгода не могли найти проблему, обратились в Мастер Дизель — оперативно нашли и устранили».</p><footer>Ляйсан Рафикова · 2ГИС · 11 декабря 2026</footer></blockquote>
+  </div>
+  <aside class="dn" data-n="6"><b>Отзывы</b><p><i>Станет:</i> на следующий день после выдачи клиенту автоматически приходит просьба оценить работу на Яндексе или 2ГИС. Если оценка низкая, сообщение сначала попадает руководителю, чтобы успеть решить вопрос до публичного отзыва.</p></aside>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="zapis" aria-labelledby="h-book">
+  <div class="book-in">
+    <div class="book-copy">
+      <h2 id="h-book">Запись на диагностику</h2>
+      <p>Диагностика в два этапа: до работ и после. Ответим и подтвердим время.</p>
+      <ul class="book-phones">
+        <li><span>Диагностика</span><a href="tel:+79373372244">+7 937 337-22-44</a></li>
+        <li><span>Common Rail</span><a href="tel:+79373372211">+7 937 337-22-11</a></li>
+        <li><span>ТНВД</span><a href="tel:+79279202022">+7 927 920-20-22</a></li>
+        <li><span>Насос-форсунки</span><a href="tel:+79014425742">+7 901 442-57-42</a></li>
+      </ul>
+    </div>
+    <form class="book-form" novalidate>
+      <div class="bf-row">
+        <label class="field"><span>Имя</span><input name="name" autocomplete="given-name" required></label>
+        <label class="field"><span>Телефон</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+      </div>
+      <label class="field"><span>Машина</span><input name="car" placeholder="Марка, модель, двигатель"></label>
+      <label class="field"><span>Что беспокоит</span><textarea name="what" rows="2"></textarea></label>
+      <fieldset>
+        <legend>Площадка</legend>
+        <div class="seg seg-light" role="radiogroup" data-name="place">
+          <button type="button" role="radio" aria-checked="true" data-v="a">Ахметова 270/3</button>
+          <button type="button" role="radio" aria-checked="false" data-v="v">Вавилово, грузовые</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>День и время <small>демо-расписание</small></legend>
+        <div class="days" data-name="day"></div>
+        <div class="slots" data-name="slot"></div>
+      </fieldset>
+      <button class="btn btn-white btn-wide" type="submit">Записаться</button>
+      <p class="bf-done" hidden role="status"></p>
+    </form>
+  </div>
+  <aside class="dn dn-onred" data-n="7"><b>Запись</b><p><i>Станет:</i> заявка с симптомами и расчётом сразу попадает мастеру нужного участка в Telegram и в таблицу заказов. Клиенту накануне приходит напоминание, свободные окна видны по-настоящему. В демо заявка никуда не отправляется.</p></aside>
+</section>
+
+<!-- DIRECTOR CLOSE -->
+<section class="sec offer dn-only" aria-labelledby="h-offer">
+  <h2 id="h-offer">Это концепт. Рабочую версию соберём на ваших данных</h2>
+  <ol class="offer-steps">
+    <li><b>Созвон 10 минут</b> какие участки, кто принимает заявки, где ведёте заказы</li>
+    <li><b>2–3 недели</b> сайт, калькулятор по вашему прайсу, запись, статус заказа, уведомления</li>
+    <li><b>Неделя на живых заказах</b> мастера пробуют, правим под ваш процесс</li>
+    <li><b>Запуск на вашем домене и сервере</b> всё оформлено на компанию</li>
+  </ol>
+  <p class="offer-who">Концепт сделал Арсений Горшенин · <a href="https://t.me/semechka1106">Telegram @semechka1106</a></p>
+</section>
+
+</main>
+
+<footer class="foot" id="kontakty">
+  <div class="foot-grid">
+    <div>
+      <a class="wordmark wordmark-foot" href="#top"><span class="wm-red">Мастер</span> <span class="wm-ink">Дизель</span><small>ремонт топливных систем</small></a>
+      <p class="foot-hours">Ежедневно 9:00–18:30</p>
+    </div>
+    <div>
+      <p class="foot-h">Головной офис</p>
+      <p>Уфа, ул. Ахметова, 270/3</p>
+      <p><a href="tel:+79177599291">+7 917 759-92-91</a></p>
+      <p><a href="mailto:dizel-ufa@mail.ru">dizel-ufa@mail.ru</a></p>
+    </div>
+    <div>
+      <p class="foot-h">База для грузовых</p>
+      <p>д. Вавилово, ул. Трактовая, 4 к3</p>
+      <p><a href="tel:+79196099521">+7 919 609-95-21</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Соцсети</p>
+      <p><a href="https://vk.com/mas_diz" rel="noopener" target="_blank">ВКонтакте</a> · <a href="https://www.instagram.com/master_dizel_ufa/" rel="noopener" target="_blank">Instagram</a></p>
+    </div>
+  </div>
+  <p class="foot-fine">Концепт сайта. Факты о компании взяты с dizel-ufa.ru, Яндекс Карт и 2ГИС 13.12.2026. Заказы, смета, расписание и ответы диагноста — демо.</p>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/scene.js"></script>
+</body>
+</html>
