@@ -185,4 +185,10 @@
       io.observe(rv);
     }
   }
+  /* preview windows play only while visible */
+  const wins = $$('.win');
+  if (wins.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const wio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .25 });
+    wins.forEach(w => wio.observe(w));
+  }
 })();
